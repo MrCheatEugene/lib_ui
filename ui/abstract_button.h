@@ -6,13 +6,15 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include <rpl/event_stream.h>
 #include "ui/rp_widget.h"
 #include "base/flags.h"
 
 namespace Ui {
 
-class AbstractButton : public RpWidget {
+class PLE_UI_EXPORT AbstractButton : public RpWidget {
 public:
 	AbstractButton(QWidget *parent);
 

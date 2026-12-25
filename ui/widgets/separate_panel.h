@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/flat_map.h"
 #include "base/weak_ptr.h"
 #include "ui/platform/ui_platform_utility.h"
@@ -70,7 +72,7 @@ struct ContrastColors {
 };
 [[nodiscard]] ContrastColors ComputeContrastColors(QColor background);
 
-class SeparatePanel final : public RpWidget {
+class PLE_UI_EXPORT SeparatePanel final : public RpWidget {
 public:
 	explicit SeparatePanel(SeparatePanelArgs &&args = {});
 	~SeparatePanel();

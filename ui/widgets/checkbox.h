@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/buttons.h"
 #include "ui/effects/animations.h"
 #include "ui/text/text.h"
@@ -16,7 +18,7 @@ class Painter;
 
 namespace Ui {
 
-class AbstractCheckView {
+class PLE_UI_EXPORT AbstractCheckView {
 public:
 	AbstractCheckView(int duration, bool checked, Fn<void()> updateCallback);
 
@@ -58,7 +60,7 @@ private:
 
 };
 
-class CheckView : public AbstractCheckView {
+class PLE_UI_EXPORT CheckView : public AbstractCheckView {
 public:
 	CheckView(
 		const style::Check &st,
@@ -87,7 +89,7 @@ private:
 
 };
 
-class RoundCheckView : public AbstractCheckView {
+class PLE_UI_EXPORT RoundCheckView : public AbstractCheckView {
 public:
 	RoundCheckView(
 		const style::Check &st,
@@ -112,7 +114,7 @@ private:
 
 };
 
-class RadioView : public AbstractCheckView {
+class PLE_UI_EXPORT RadioView : public AbstractCheckView {
 public:
 	RadioView(
 		const style::Radio &st,
@@ -138,7 +140,7 @@ private:
 
 };
 
-class ToggleView : public AbstractCheckView {
+class PLE_UI_EXPORT ToggleView : public AbstractCheckView {
 public:
 	ToggleView(
 		const style::Toggle &st,
@@ -162,7 +164,7 @@ private:
 
 };
 
-class Checkbox : public RippleButton, public ClickHandlerHost {
+class PLE_UI_EXPORT Checkbox : public RippleButton, public ClickHandlerHost {
 public:
 	Checkbox(
 		QWidget *parent,
@@ -296,7 +298,7 @@ private:
 
 class Radiobutton;
 
-class RadiobuttonGroup
+class PLE_UI_EXPORT RadiobuttonGroup
 	: public std::enable_shared_from_this<RadiobuttonGroup> {
 public:
 	RadiobuttonGroup() = default;
@@ -336,7 +338,7 @@ private:
 
 };
 
-class Radiobutton : public Checkbox {
+class PLE_UI_EXPORT Radiobutton : public Checkbox {
 public:
 	Radiobutton(
 		QWidget *parent,
@@ -389,7 +391,7 @@ template <typename Enum>
 class Radioenum;
 
 template <typename Enum>
-class RadioenumGroup : public RadiobuttonGroup {
+class PLE_UI_EXPORT RadioenumGroup : public RadiobuttonGroup {
 	using Parent = RadiobuttonGroup;
 
 	[[nodiscard]] static Enum Cast(int value) {
@@ -428,7 +430,7 @@ private:
 };
 
 template <typename Enum>
-class Radioenum : public Radiobutton {
+class PLE_UI_EXPORT Radioenum : public Radiobutton {
 public:
 	Radioenum(
 		QWidget *parent,

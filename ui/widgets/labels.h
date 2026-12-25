@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/timer.h"
 #include "base/unique_qptr.h"
 #include "ui/rp_widget.h"
@@ -22,7 +24,7 @@ namespace Ui {
 class PopupMenu;
 class BoxContentDivider;
 
-class CrossFadeAnimation {
+class PLE_UI_EXPORT CrossFadeAnimation {
 public:
 	struct Data {
 		QImage full;
@@ -69,7 +71,7 @@ private:
 
 };
 
-class LabelSimple : public RpWidget {
+class PLE_UI_EXPORT LabelSimple : public RpWidget {
 public:
 	LabelSimple(
 		QWidget *parent,
@@ -100,7 +102,7 @@ private:
 
 };
 
-class FlatLabel : public RpWidget, public ClickHandlerHost {
+class PLE_UI_EXPORT FlatLabel : public RpWidget, public ClickHandlerHost {
 public:
 	FlatLabel(
 		QWidget *parent,
@@ -308,7 +310,7 @@ private:
 
 };
 
-class DividerLabel : public PaddingWrap<> {
+class PLE_UI_EXPORT DividerLabel : public PaddingWrap<> {
 public:
 	DividerLabel(
 		QWidget *parent,

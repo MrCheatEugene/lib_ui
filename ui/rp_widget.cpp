@@ -6,6 +6,8 @@
 //
 #include "ui/rp_widget.h"
 
+#include "ui/PLEHooks.h"
+
 #include "base/flat_map.h"
 #include "base/invoke_queued.h"
 #include "base/platform/base_platform_info.h"
@@ -215,6 +217,30 @@ QMargins RpWidgetWrap::getMargins() const {
 
 rpl::lifetime &RpWidgetWrap::lifetime() {
 	return _lifetime;
+}
+
+bool RpWidget::event(QEvent *event) {
+	if (PLEEventHooks.empty()) {
+		return handleEvent(event);
+	}
+	const auto guard = QPointer<RpWidget>(this);
+	const auto original = handleEvent(event);
+	auto result = original;
+	const auto count = PLEEventHooks.size();
+	for (auto i = size_t(0); i < count; ++i) {
+		if (!guard) {
+			return true;
+		}
+		switch (PLEEventHooks[i](this, event)) {
+		case StopAndReturnTrue: return true;
+		case StopAndReturnFalse: return false;
+		case StopAndReturnDefault: return original;
+		case True: result = true; break;
+		case False: result = false; break;
+		default: result = original; break;
+		}
+	}
+	return guard ? result : true;
 }
 
 bool RpWidgetWrap::handleEvent(QEvent *event) {

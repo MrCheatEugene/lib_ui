@@ -186,7 +186,7 @@ ContrastColors ComputeContrastColors(QColor background) {
 	return { text, control, ripple };
 }
 
-class SeparatePanel::FullScreenButton : public RippleButton {
+class PLE_UI_EXPORT SeparatePanel::FullScreenButton : public RippleButton {
 public:
 	FullScreenButton(QWidget *parent, const style::IconButton &st);
 
@@ -203,7 +203,7 @@ private:
 
 };
 
-class SeparatePanel::ResizeEdge final : public RpWidget {
+class PLE_UI_EXPORT SeparatePanel::ResizeEdge final : public RpWidget {
 public:
 	ResizeEdge(not_null<QWidget*> parent, Qt::Edges edges);
 

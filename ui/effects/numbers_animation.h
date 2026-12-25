@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "ui/effects/animations.h"
 
@@ -79,7 +81,7 @@ struct StringWithNumbers {
 	int length = 0;
 };
 
-class LabelWithNumbers : public Ui::RpWidget {
+class PLE_UI_EXPORT LabelWithNumbers : public Ui::RpWidget {
 public:
 	LabelWithNumbers(
 		QWidget *parent,

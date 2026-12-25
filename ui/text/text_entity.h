@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/qt/qt_compare.h"
 #include "base/basic_types.h"
 #include "base/algorithm.h"
@@ -101,7 +103,7 @@ struct EntityLinkData {
 class EntityInText;
 using EntitiesInText = QVector<EntityInText>;
 
-class EntityInText {
+class PLE_UI_EXPORT EntityInText {
 public:
 	EntityInText(
 		EntityType type,
@@ -189,7 +191,7 @@ private:
 
 [[nodiscard]] bool EntityReplacesText(const EntityInText &entity);
 
-class ReplacedTextRanges final {
+class PLE_UI_EXPORT ReplacedTextRanges final {
 public:
 	void add(int from, int till);
 	void prepare();

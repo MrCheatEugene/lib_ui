@@ -6,13 +6,15 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
 
 #include <private/qfontengine_p.h>
 
 namespace Ui::Text {
 
-class StackEngine final {
+class PLE_UI_EXPORT StackEngine final {
 public:
 	explicit StackEngine(
 		not_null<const String*> t,

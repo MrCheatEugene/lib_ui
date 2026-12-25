@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/buttons.h"
 #include "ui/widgets/menu/menu.h"
 #include "ui/widgets/menu/menu_common.h"
@@ -15,7 +17,7 @@ namespace Ui::Menu {
 
 class Menu;
 
-class ItemBase : public RippleButton {
+class PLE_UI_EXPORT ItemBase : public RippleButton {
 public:
 	ItemBase(not_null<Menu*> parent, const style::Menu &st);
 

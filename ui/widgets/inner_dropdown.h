@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "styles/style_widgets.h"
 #include "ui/rp_widget.h"
 #include "ui/round_rect.h"
@@ -19,7 +21,7 @@ namespace Ui {
 
 class ScrollArea;
 
-class InnerDropdown : public RpWidget {
+class PLE_UI_EXPORT InnerDropdown : public RpWidget {
 public:
 	InnerDropdown(
 		QWidget *parent,
@@ -133,7 +135,7 @@ private:
 
 };
 
-class InnerDropdown::Container final : public RpWidget {
+class PLE_UI_EXPORT InnerDropdown::Container final : public RpWidget {
 public:
 	Container(
 		QWidget *parent,

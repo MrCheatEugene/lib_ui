@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "ui/widgets/shadow.h"
 #include "ui/effects/animations.h"
@@ -21,7 +23,7 @@ extern const style::PillTabs &defaultPillTabs;
 
 namespace Ui {
 
-class PillTabs final : public RpWidget {
+class PLE_UI_EXPORT PillTabs final : public RpWidget {
 public:
 	PillTabs(
 		QWidget *parent,

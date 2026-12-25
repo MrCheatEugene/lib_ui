@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/abstract_button.h"
 #include "ui/round_rect.h"
 #include "ui/effects/animations.h"
@@ -27,7 +29,7 @@ class RippleAnimation;
 class NumbersAnimation;
 class ToggleView;
 
-class LinkButton : public AbstractButton {
+class PLE_UI_EXPORT LinkButton : public AbstractButton {
 public:
 	LinkButton(QWidget *parent, const QString &text, const style::LinkButton &st = st::defaultLinkButton);
 
@@ -58,7 +60,7 @@ private:
 
 };
 
-class RippleButton : public AbstractButton {
+class PLE_UI_EXPORT RippleButton : public AbstractButton {
 public:
 	RippleButton(QWidget *parent, const style::RippleAnimation &st);
 
@@ -105,7 +107,7 @@ private:
 
 };
 
-class FlatButton : public RippleButton {
+class PLE_UI_EXPORT FlatButton : public RippleButton {
 public:
 	FlatButton(QWidget *parent, const QString &text, const style::FlatButton &st);
 
@@ -140,7 +142,7 @@ enum class RoundButtonTextTransform : uchar {
 	ToUpper,
 };
 
-class RoundButton : public RippleButton {
+class PLE_UI_EXPORT RoundButton : public RippleButton {
 public:
 	RoundButton(
 		QWidget *parent,
@@ -222,7 +224,7 @@ private:
 
 };
 
-class IconButton : public RippleButton {
+class PLE_UI_EXPORT IconButton : public RippleButton {
 public:
 	IconButton(QWidget *parent, const style::IconButton &st);
 
@@ -254,7 +256,7 @@ private:
 
 };
 
-class CrossButton : public RippleButton {
+class PLE_UI_EXPORT CrossButton : public RippleButton {
 public:
 	CrossButton(QWidget *parent, const style::CrossButton &st);
 
@@ -298,7 +300,7 @@ private:
 
 };
 
-class SettingsButton : public Ui::RippleButton {
+class PLE_UI_EXPORT SettingsButton : public Ui::RippleButton {
 public:
 	SettingsButton(
 		QWidget *parent,

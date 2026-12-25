@@ -6,7 +6,10 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
+#include "ui/text/text_block.h"
 
 #include <private/qunicodetables_p.h>
 #include <private/qtextengine_p.h>
@@ -17,7 +20,7 @@ namespace Ui::Text {
 
 enum { BidiDebugEnabled = false };
 
-class BidiAlgorithm {
+class PLE_UI_EXPORT BidiAlgorithm {
 public:
 	template<typename T> using Vector = QVarLengthArray<T, 64>;
 

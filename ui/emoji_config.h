@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/basic_types.h"
 #include "base/binary_guard.h"
 #include "base/qt/qt_string_view.h"
@@ -45,7 +47,7 @@ void ClearNeedSwitchToId();
 [[nodiscard]] int GetSizeTouchbar();
 #endif
 
-class One {
+class PLE_UI_EXPORT One {
 	struct CreationTag {
 	};
 
@@ -157,7 +159,7 @@ QVector<EmojiPtr> GetDefaultRecent();
 const QPixmap &SinglePixmap(EmojiPtr emoji, int fontHeight);
 void Draw(QPainter &p, EmojiPtr emoji, int size, int x, int y);
 
-class UniversalImages {
+class PLE_UI_EXPORT UniversalImages {
 public:
 	explicit UniversalImages(int id);
 

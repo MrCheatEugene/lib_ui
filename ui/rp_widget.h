@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/unique_qptr.h"
 #include "ui/style/style_core_direction.h"
 
@@ -42,7 +44,7 @@ void RefreshVisualTabOrder(not_null<QWidget*> widget);
 template <typename Widget, typename Traits>
 class RpWidgetBase;
 
-class RpWidgetWrap {
+class PLE_UI_EXPORT RpWidgetWrap {
 public:
 	virtual ~RpWidgetWrap() = default;
 
@@ -120,11 +122,9 @@ public:
 
 	[[nodiscard]] rpl::lifetime &lifetime();
 
-protected:
 	bool handleEvent(QEvent *event);
 	virtual bool eventHook(QEvent *event) = 0;
 
-private:
 	template <typename Widget, typename Traits>
 	friend class RpWidgetBase;
 
@@ -166,10 +166,9 @@ struct RpWidgetDefaultTraits {
 };
 
 template <typename Widget, typename Traits = RpWidgetDefaultTraits>
-class RpWidgetBase : public Widget, public RpWidgetWrap {
-	using Self = RpWidgetBase<Widget, Traits>;
-
+class PLE_UI_EXPORT RpWidgetBase : public Widget, public RpWidgetWrap {
 public:
+	using Self = RpWidgetBase<Widget, Traits>;
 	using Widget::Widget;
 
 	~RpWidgetBase() {
@@ -311,8 +310,7 @@ public:
 		}
 	}
 
-protected:
-	bool event(QEvent *event) final {
+	bool event(QEvent *event) override {
 		return handleEvent(event);
 	}
 	bool eventHook(QEvent *event) override {
@@ -358,7 +356,6 @@ protected:
 		return *_initer.accessibleItems;
 	}
 
-private:
 	void callSetVisible(bool visible) final {
 		Self::setVisible(visible); // Save one virtual method invocation.
 	}
@@ -393,13 +390,14 @@ struct AccessibilityState {
 	void writeTo(QAccessible::State &state);
 };
 
-class RpWidget : public RpWidgetBase<QWidget> {
+class PLE_UI_EXPORT RpWidget : public RpWidgetBase<QWidget> {
 	// The Q_OBJECT meta info is used for qobject_cast above!
 	Q_OBJECT
 
 public:
 	explicit RpWidget(QWidget *parent = nullptr);
 	virtual ~RpWidget();
+	bool event(QEvent *event) override;
 
 	// Resize to minimum of natural width and available width.
 	void resizeToNaturalWidth(int newWidth) {
@@ -555,7 +553,6 @@ public:
 	// nothing, call Ui::RefreshVisualTabOrder with it instead.
 	void refreshVisualTabOrder();
 
-protected:
 	// e - from enterEvent() of child RpWidget
 	virtual void leaveToChildEvent(QEvent *e, QWidget *child) {
 	}
@@ -594,14 +591,14 @@ struct VisibleRange {
 
 	friend inline bool operator==(VisibleRange, VisibleRange) = default;
 };
-class VisibleRangeWidget final : public RpWidget {
+class PLE_UI_EXPORT VisibleRangeWidget final : public RpWidget {
 public:
 	using RpWidget::RpWidget;
 
 	[[nodiscard]] rpl::producer<VisibleRange> visibleRange() const {
 		return _visibleRange.value();
 	}
-private:
+
 	void visibleTopBottomUpdated(
 			int visibleTop,
 			int visibleBottom) override {

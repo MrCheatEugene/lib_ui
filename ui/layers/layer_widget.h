@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "ui/effects/animations.h"
 #include "base/object_ptr.h"
@@ -90,7 +92,7 @@ public:
 
 };
 
-class LayerWidget : public RpWidget {
+class PLE_UI_EXPORT LayerWidget : public RpWidget {
 public:
 	using RpWidget::RpWidget;
 
@@ -158,7 +160,7 @@ private:
 
 };
 
-class LayerStackWidget : public RpWidget, public LayerStackDelegate {
+class PLE_UI_EXPORT LayerStackWidget : public RpWidget, public LayerStackDelegate {
 public:
 	LayerStackWidget(QWidget *parent, ShowFactory showFactory);
 

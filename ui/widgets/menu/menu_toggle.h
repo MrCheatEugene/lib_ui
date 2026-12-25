@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/menu/menu_action.h"
 #include "styles/style_widgets.h"
 
@@ -15,7 +17,7 @@ class ToggleView;
 
 namespace Ui::Menu {
 
-class Toggle : public Action {
+class PLE_UI_EXPORT Toggle : public Action {
 public:
 	Toggle(
 		not_null<Menu*> parent,

@@ -1648,7 +1648,7 @@ const int InputField::kCustomEmojiLink = ::Ui::kCustomEmojiLink;
 const int InputField::kQuoteId = ::Ui::kQuoteId;
 const int InputField::kMisspelledProperty = ::Ui::kMisspelledProperty;
 
-class InputField::Inner final : public QTextEdit {
+class PLE_UI_EXPORT InputField::Inner final : public QTextEdit {
 public:
 	Inner(not_null<InputField*> parent) : QTextEdit(parent) {
 	}

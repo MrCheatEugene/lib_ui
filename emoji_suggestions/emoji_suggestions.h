@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include <vector>
 
 namespace Ui {
@@ -17,7 +19,7 @@ using utf16char = unsigned short;
 
 static_assert(sizeof(utf16char) == 2, "Bad UTF-16 character size.");
 
-class utf16string {
+class PLE_UI_EXPORT utf16string {
 public:
 	utf16string() = default;
 	utf16string(const utf16char *data, std::size_t size) : data_(data), size_(size) {
@@ -55,7 +57,7 @@ utf16string GetReplacementEmoji(utf16string replacement);
 
 } // namespace internal
 
-class Suggestion {
+class PLE_UI_EXPORT Suggestion {
 public:
 	Suggestion() = default;
 	Suggestion(utf16string emoji, utf16string label, utf16string replacement) : emoji_(emoji), label_(label), replacement_(replacement) {

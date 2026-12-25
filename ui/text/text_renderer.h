@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
 #include "ui/text/text_block.h"
 #include "ui/text/text_custom_emoji.h"
@@ -32,7 +34,7 @@ struct FixedRange {
 [[nodiscard]] FixedRange United(FixedRange a, FixedRange b);
 [[nodiscard]] bool Distinct(FixedRange a, FixedRange b);
 
-class Renderer final {
+class PLE_UI_EXPORT Renderer final {
 public:
 	explicit Renderer(const Ui::Text::String &t);
 	~Renderer();

@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "ui/ui_utility.h"
 #include "ui/effects/animations.h"
@@ -46,7 +48,7 @@ struct ScrollToRequest {
 
 };
 
-class ScrollShadow final : public QWidget {
+class PLE_UI_EXPORT ScrollShadow final : public QWidget {
 public:
 	enum class Type {
 		Top,
@@ -62,7 +64,7 @@ private:
 
 };
 
-class ScrollBar : public RpWidget {
+class PLE_UI_EXPORT ScrollBar : public RpWidget {
 public:
 	struct ShadowVisibility {
 		ScrollShadow::Type type;
@@ -128,7 +130,7 @@ private:
 	rpl::event_stream<ShadowVisibility> _shadowVisibilityChanged;
 };
 
-class ScrollArea : public RpWidgetBase<QScrollArea> {
+class PLE_UI_EXPORT ScrollArea : public RpWidgetBase<QScrollArea> {
 public:
 	using Parent = RpWidgetBase<QScrollArea>;
 	ScrollArea(QWidget *parent, const style::ScrollArea &st = st::defaultScrollArea, bool handleTouch = true);

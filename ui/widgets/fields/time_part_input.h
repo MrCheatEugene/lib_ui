@@ -6,11 +6,13 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/fields/masked_input_field.h"
 
 namespace Ui {
 
-class TimePart : public MaskedInputField {
+class PLE_UI_EXPORT TimePart : public MaskedInputField {
 public:
 	TimePart(
 		QWidget *parent,

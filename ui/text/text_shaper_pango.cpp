@@ -1572,7 +1572,7 @@ constexpr auto kInlineCharacters = (256 * 40)
 // pass over the whole text that costs as much as the shaping does. Drawing a
 // line never asks about them - only a click and an elision in the middle do -
 // so they are left until something does.
-class LineAttributes final {
+class PLE_UI_EXPORT LineAttributes final {
 public:
 	void set(not_null<const QString*> text) {
 		_text = text;

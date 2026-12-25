@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/effects/animations.h"
 #include "ui/effects/spoiler_mess.h"
 #include "ui/text/text.h"
@@ -16,7 +18,7 @@ namespace Ui::Text {
 struct Modification;
 class String;
 
-class SpoilerClickHandler final : public ClickHandler {
+class PLE_UI_EXPORT SpoilerClickHandler final : public ClickHandler {
 public:
 	SpoilerClickHandler(
 		not_null<String*> text,
@@ -33,7 +35,7 @@ private:
 
 };
 
-class PreClickHandler final : public ClickHandler {
+class PLE_UI_EXPORT PreClickHandler final : public ClickHandler {
 public:
 	PreClickHandler(not_null<String*> text, uint16 offset, uint16 length);
 
@@ -49,7 +51,7 @@ private:
 
 };
 
-class BlockquoteClickHandler final : public ClickHandler {
+class PLE_UI_EXPORT BlockquoteClickHandler final : public ClickHandler {
 public:
 	BlockquoteClickHandler(not_null<String*> text, int quoteIndex);
 
@@ -97,7 +99,7 @@ struct QuotesData {
 
 struct CustomEmojiData;
 
-class CustomEmojiClickHandler final : public ClickHandler {
+class PLE_UI_EXPORT CustomEmojiClickHandler final : public ClickHandler {
 public:
 	explicit CustomEmojiClickHandler(
 		const std::shared_ptr<CustomEmojiData> &data,

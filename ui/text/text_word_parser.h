@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
 #include "ui/text/text_block.h"
 #include "ui/text/text_shaper.h"
@@ -13,7 +15,7 @@
 
 namespace Ui::Text {
 
-class WordParser {
+class PLE_UI_EXPORT WordParser {
 public:
 	explicit WordParser(not_null<String*> string);
 

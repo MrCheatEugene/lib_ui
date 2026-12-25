@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/bytes.h"
 #include "ui/ui_fixed.h"
 #include "ui/text/text.h"
@@ -54,7 +56,7 @@ struct CharAttribute {
 //
 // Offsets are relative to the item start, and a "till" offset is one past the
 // last character, as everywhere else in the engine.
-class ShapedItem final {
+class PLE_UI_EXPORT ShapedItem final {
 public:
 	ShapedItem() = default;
 
@@ -136,7 +138,7 @@ private:
 // answer for a character depends on the whole paragraph around it, and because
 // the lines of a paragraph are laid out one after another and would otherwise
 // redo it.
-class Paragraph final {
+class PLE_UI_EXPORT Paragraph final {
 public:
 	Paragraph();
 	Paragraph(const Paragraph &other) = delete;
@@ -180,7 +182,7 @@ private:
 
 // One line of text, itemized and shaped by whichever backend the library was
 // built with. Created per line, which is what the callers already do.
-class LineShaper final {
+class PLE_UI_EXPORT LineShaper final {
 public:
 	LineShaper(
 		not_null<const String*> t,

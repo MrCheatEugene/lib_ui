@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/fields/masked_input_field.h"
 
 namespace style {
@@ -14,7 +16,7 @@ struct InputField;
 
 namespace Ui {
 
-class PasswordInput final : public MaskedInputField {
+class PLE_UI_EXPORT PasswordInput final : public MaskedInputField {
 public:
 	PasswordInput(
 		QWidget *parent,

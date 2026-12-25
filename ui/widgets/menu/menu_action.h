@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
 #include "ui/widgets/menu/menu_item_base.h"
 #include "styles/style_widgets.h"
@@ -14,7 +16,7 @@ class Painter;
 
 namespace Ui::Menu {
 
-class Action : public ItemBase {
+class PLE_UI_EXPORT Action : public ItemBase {
 public:
 	Action(
 		not_null<Menu*> parent,
@@ -78,7 +80,7 @@ private:
 
 };
 
-class ImportedAction final : public Action {
+class PLE_UI_EXPORT ImportedAction final : public Action {
 public:
 	ImportedAction(
 		not_null<Menu*> parent,

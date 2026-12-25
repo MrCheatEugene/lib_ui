@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "ui/effects/animations.h"
 
@@ -20,7 +22,7 @@ namespace Ui {
 
 class PopupMenu;
 
-class MaskedInputField : public RpWidgetBase<QLineEdit> {
+class PLE_UI_EXPORT MaskedInputField : public RpWidgetBase<QLineEdit> {
 	Q_OBJECT
 
 	using Parent = RpWidgetBase<QLineEdit>;

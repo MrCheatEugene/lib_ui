@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
 
 namespace Ui::Text {
@@ -21,7 +23,7 @@ struct PaletteDependentEmoji {
 	QMargins margin;
 };
 
-class CustomEmojiHelper final {
+class PLE_UI_EXPORT CustomEmojiHelper final {
 public:
 	CustomEmojiHelper();
 	CustomEmojiHelper(MarkedContext parent);

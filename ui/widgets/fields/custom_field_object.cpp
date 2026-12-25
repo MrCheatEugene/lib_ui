@@ -27,7 +27,7 @@ using SpoilerRect = InputFieldSpoilerRect;
 
 } // namespace
 
-class FieldSpoilerOverlay final : public RpWidget {
+class PLE_UI_EXPORT FieldSpoilerOverlay final : public RpWidget {
 public:
 	FieldSpoilerOverlay(
 		not_null<InputField*> field,

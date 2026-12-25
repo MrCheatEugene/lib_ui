@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 
 #include "ui/effects/animations.h"
@@ -15,7 +17,7 @@ namespace Ui {
 
 class TimePart;
 
-class TimeInput final : public RpWidget {
+class PLE_UI_EXPORT TimeInput final : public RpWidget {
 public:
 	TimeInput(
 		QWidget *parent,

@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text_entity.h"
 
 #include <QtGui/QColor>
@@ -75,7 +77,7 @@ struct CustomEmojiSemantics {
 	bool allowCustomEmojiClick = true;
 };
 
-class CustomEmoji {
+class PLE_UI_EXPORT CustomEmoji {
 public:
 	virtual ~CustomEmoji() = default;
 
@@ -103,7 +105,7 @@ public:
 
 };
 
-class ShiftedEmoji final : public CustomEmoji {
+class PLE_UI_EXPORT ShiftedEmoji final : public CustomEmoji {
 public:
 	ShiftedEmoji(std::unique_ptr<CustomEmoji> wrapped, QPoint shift);
 
@@ -125,7 +127,7 @@ private:
 
 };
 
-class FirstFrameEmoji final : public CustomEmoji {
+class PLE_UI_EXPORT FirstFrameEmoji final : public CustomEmoji {
 public:
 	explicit FirstFrameEmoji(std::unique_ptr<CustomEmoji> wrapped);
 
@@ -146,7 +148,7 @@ private:
 
 };
 
-class LimitedLoopsEmoji final : public CustomEmoji {
+class PLE_UI_EXPORT LimitedLoopsEmoji final : public CustomEmoji {
 public:
 	LimitedLoopsEmoji(
 		std::unique_ptr<CustomEmoji> wrapped,
@@ -185,7 +187,7 @@ template <typename Wrapper, typename ...Args>
 		: nullptr;
 }
 
-class PaletteDependentCustomEmoji final : public CustomEmoji {
+class PLE_UI_EXPORT PaletteDependentCustomEmoji final : public CustomEmoji {
 public:
 	PaletteDependentCustomEmoji(
 		Fn<QImage()> factory,

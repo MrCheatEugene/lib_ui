@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "ui/rect_part.h"
 
@@ -20,7 +22,7 @@ extern const int &boxDividerHeight;
 
 namespace Ui {
 
-class BoxContentDivider : public Ui::RpWidget {
+class PLE_UI_EXPORT BoxContentDivider : public Ui::RpWidget {
 public:
 	BoxContentDivider(
 		QWidget *parent,

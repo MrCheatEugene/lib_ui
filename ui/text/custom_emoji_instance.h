@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text_custom_emoji.h"
 #include "base/weak_ptr.h"
 #include "base/bytes.h"
@@ -31,7 +33,7 @@ using Context = Ui::Text::CustomEmoji::Context;
 
 [[nodiscard]] QColor PreviewColorFromTextColor(QColor color);
 
-class Preview final {
+class PLE_UI_EXPORT Preview final {
 public:
 	Preview() = default;
 	Preview(QImage image, bool exact);
@@ -71,7 +73,7 @@ struct PaintFrameResult {
 	crl::time duration = 0;
 };
 
-class Cache final {
+class PLE_UI_EXPORT Cache final {
 public:
 	Cache(int size);
 
@@ -119,7 +121,7 @@ private:
 class Loader;
 class Loading;
 
-class Cached final {
+class PLE_UI_EXPORT Cached final {
 public:
 	Cached(
 		const QString &entityData,
@@ -146,7 +148,7 @@ struct RendererDescriptor {
 	int size = 0;
 };
 
-class Renderer final : public base::has_weak_ptr {
+class PLE_UI_EXPORT Renderer final : public base::has_weak_ptr {
 public:
 	explicit Renderer(RendererDescriptor &&descriptor);
 	~Renderer();
@@ -188,7 +190,7 @@ struct Caching {
 	Preview preview;
 };
 
-class Loader {
+class PLE_UI_EXPORT Loader {
 public:
 	using LoadResult = std::variant<Caching, Cached>;
 	[[nodiscard]] virtual QString entityData() = 0;
@@ -199,7 +201,7 @@ public:
 	virtual ~Loader() = default;
 };
 
-class Loading final : public base::has_weak_ptr {
+class PLE_UI_EXPORT Loading final : public base::has_weak_ptr {
 public:
 	Loading(std::unique_ptr<Loader> loader, Preview preview);
 
@@ -225,7 +227,7 @@ struct RepaintRequest {
 };
 
 class Object;
-class Instance final : public base::has_weak_ptr {
+class PLE_UI_EXPORT Instance final : public base::has_weak_ptr {
 public:
 	Instance(
 		Loading loading,
@@ -257,7 +259,7 @@ private:
 
 };
 
-class Object final : public Ui::Text::CustomEmoji {
+class PLE_UI_EXPORT Object final : public Ui::Text::CustomEmoji {
 public:
 	Object(
 		not_null<Instance*> instance,
@@ -282,7 +284,7 @@ private:
 
 };
 
-class Internal final : public Text::CustomEmoji {
+class PLE_UI_EXPORT Internal final : public Text::CustomEmoji {
 public:
 	Internal(
 		QString entityData,
@@ -305,7 +307,7 @@ private:
 
 };
 
-class DynamicImageEmoji final : public Ui::Text::CustomEmoji {
+class PLE_UI_EXPORT DynamicImageEmoji final : public Ui::Text::CustomEmoji {
 public:
 	DynamicImageEmoji(
 		QString entityData,

@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/wrap/wrap.h"
 
 namespace Ui {
@@ -52,7 +54,7 @@ public:
 
 };
 
-class FixedHeightWidget : public RpWidget {
+class PLE_UI_EXPORT FixedHeightWidget : public RpWidget {
 public:
 	explicit FixedHeightWidget(QWidget *parent, int height = 0)
 	: RpWidget(parent) {

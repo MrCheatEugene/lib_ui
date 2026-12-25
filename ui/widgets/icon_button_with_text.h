@@ -6,11 +6,13 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/buttons.h"
 
 namespace Ui {
 
-class IconButtonWithText final : public Ui::IconButton {
+class PLE_UI_EXPORT IconButtonWithText final : public Ui::IconButton {
 public:
 	IconButtonWithText(
 		not_null<RpWidget*> parent,

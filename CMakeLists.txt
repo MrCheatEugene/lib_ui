@@ -7,6 +7,7 @@
 add_library(lib_ui STATIC)
 add_library(desktop-app::lib_ui ALIAS lib_ui)
 init_target(lib_ui)
+target_compile_definitions(lib_ui PRIVATE PLE_BUILD_UI)
 
 include(cmake/generate_palette.cmake)
 include(cmake/generate_styles.cmake)
@@ -339,6 +340,9 @@ PRIVATE
     ui/rect_part.h
     ui/round_rect.cpp
     ui/round_rect.h
+    ui/ple_export.h
+    ui/PLEHooks.cpp
+    ui/PLEHooks.h
     ui/rp_widget.cpp
     ui/rp_widget.h
     ui/screen_reader_mode.cpp

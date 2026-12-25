@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/object_ptr.h"
 #include "ui/rp_widget.h"
 
@@ -19,7 +21,7 @@ extern const style::Table &defaultTable;
 
 namespace Ui {
 
-class TableLayout : public RpWidget {
+class PLE_UI_EXPORT TableLayout : public RpWidget {
 public:
 	TableLayout(QWidget *parent, const style::Table &st = st::defaultTable);
 	~TableLayout();

@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/buttons.h"
 #include "ui/text/text.h"
 
@@ -19,7 +21,7 @@ class RippleAnimation;
 
 [[nodiscard]] QImage SideBarLockIcon(const style::color &fg);
 
-class SideBarButton final : public Ui::RippleButton {
+class PLE_UI_EXPORT SideBarButton final : public Ui::RippleButton {
 public:
 	SideBarButton(
 		not_null<QWidget*> parent,

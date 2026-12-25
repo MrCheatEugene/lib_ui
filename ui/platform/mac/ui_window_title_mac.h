@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
 #include "ui/rp_widget.h"
 #include "base/object_ptr.h"
@@ -24,7 +26,7 @@ class PlainShadow;
 
 namespace Platform {
 
-class TitleWidget : public RpWidget {
+class PLE_UI_EXPORT TitleWidget : public RpWidget {
 public:
 	TitleWidget(not_null<RpWidget*> parent, int height);
 	~TitleWidget();

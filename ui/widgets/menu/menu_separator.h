@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/menu/menu_item_base.h"
 
 class Painter;
@@ -17,7 +19,7 @@ struct MenuSeparator;
 
 namespace Ui::Menu {
 
-class Separator : public ItemBase {
+class PLE_UI_EXPORT Separator : public ItemBase {
 public:
 	Separator(
 		not_null<Menu*> parent,

@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/ui_fixed.h"
 
 #include "base/basic_types.h"
@@ -13,7 +15,7 @@
 
 namespace Ui::Text {
 
-class Word final {
+class PLE_UI_EXPORT Word final {
 public:
 	Word() = default;
 	Word( // !newline

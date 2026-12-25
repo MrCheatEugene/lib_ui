@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/menu/menu_action.h"
 #include "ui/widgets/inner_dropdown.h"
 
@@ -13,7 +15,7 @@
 
 namespace Ui {
 
-class DropdownMenu : public InnerDropdown {
+class PLE_UI_EXPORT DropdownMenu : public InnerDropdown {
 public:
 	DropdownMenu(
 		QWidget *parent,

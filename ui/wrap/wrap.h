@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "base/object_ptr.h"
 
@@ -46,7 +48,7 @@ struct UnwrapHelper {
 } // namespace details
 
 template <typename Widget>
-class Wrap<Widget, RpWidget> : public RpWidget {
+class PLE_UI_EXPORT Wrap<Widget, RpWidget> : public RpWidget {
 public:
 	Wrap(QWidget *parent, object_ptr<Widget> &&child);
 

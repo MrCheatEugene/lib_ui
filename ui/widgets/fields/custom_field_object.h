@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include <QtGui/QTextObjectInterface>
 
 #include "ui/effects/animations.h"
@@ -18,7 +20,7 @@ class InputField;
 class RpWidget;
 struct InputFieldTextRange;
 
-class CustomFieldObject : public QObject, public QTextObjectInterface {
+class PLE_UI_EXPORT CustomFieldObject : public QObject, public QTextObjectInterface {
 public:
 	CustomFieldObject(
 		not_null<InputField*> field,

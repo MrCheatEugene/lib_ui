@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/object_ptr.h"
 #include "base/unique_qptr.h"
 #include "ui/effects/animations.h"
@@ -28,7 +30,7 @@ namespace Ui {
 
 class ScrollArea;
 
-class PopupMenu : public RpWidget {
+class PLE_UI_EXPORT PopupMenu : public RpWidget {
 public:
 	enum class VerticalOrigin {
 		Top,

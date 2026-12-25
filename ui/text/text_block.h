@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/flags.h"
 #include "ui/text/text_custom_emoji.h"
 #include "ui/style/style_core.h"
@@ -62,7 +64,7 @@ struct BlockDescriptor {
 	uint16 bgIndex = 0;
 };
 
-class AbstractBlock {
+class PLE_UI_EXPORT AbstractBlock {
 public:
 	[[nodiscard]] uint16 position() const;
 	[[nodiscard]] TextBlockType type() const;
@@ -88,7 +90,7 @@ protected:
 
 };
 
-class NewlineBlock final : public AbstractBlock {
+class PLE_UI_EXPORT NewlineBlock final : public AbstractBlock {
 public:
 	NewlineBlock(BlockDescriptor descriptor, uint16 quoteIndex);
 
@@ -113,13 +115,13 @@ private:
 
 };
 
-class TextBlock final : public AbstractBlock {
+class PLE_UI_EXPORT TextBlock final : public AbstractBlock {
 public:
 	explicit TextBlock(BlockDescriptor descriptor);
 
 };
 
-class EmojiBlock final : public AbstractBlock {
+class PLE_UI_EXPORT EmojiBlock final : public AbstractBlock {
 public:
 	EmojiBlock(BlockDescriptor descriptor, EmojiPtr emoji);
 
@@ -132,7 +134,7 @@ private:
 
 };
 
-class CustomEmojiBlock final : public AbstractBlock {
+class PLE_UI_EXPORT CustomEmojiBlock final : public AbstractBlock {
 public:
 	CustomEmojiBlock(
 		BlockDescriptor descriptor,
@@ -147,7 +149,7 @@ private:
 
 };
 
-class SkipBlock final : public AbstractBlock {
+class PLE_UI_EXPORT SkipBlock final : public AbstractBlock {
 public:
 	SkipBlock(BlockDescriptor descriptor, int width, int height);
 
@@ -160,7 +162,7 @@ private:
 
 };
 
-class Block final {
+class PLE_UI_EXPORT Block final {
 public:
 	Block();
 	Block(Block &&other);

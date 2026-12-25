@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "ui/rect_part.h"
 
@@ -16,7 +18,7 @@ struct BoxShadow;
 
 namespace Ui {
 
-class PlainShadow : public RpWidget {
+class PLE_UI_EXPORT PlainShadow : public RpWidget {
 public:
 	PlainShadow(QWidget *parent);
 	PlainShadow(QWidget *parent, style::color color);
@@ -29,7 +31,7 @@ private:
 
 };
 
-class Shadow : public RpWidget {
+class PLE_UI_EXPORT Shadow : public RpWidget {
 public:
 	Shadow(
 		QWidget *parent,
@@ -80,7 +82,7 @@ private:
 // Generates and paints box shadows programmatically using Gaussian blur.
 // No pre-drawn sprite assets required — the shadow is computed at runtime
 // and cached as a 9-grid image for efficient painting at any size.
-class BoxShadow final {
+class PLE_UI_EXPORT BoxShadow final {
 public:
 	explicit BoxShadow(const style::BoxShadow &st);
 

@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/menu/menu_item_base.h"
 
 namespace style {
@@ -24,7 +26,7 @@ struct MarkedContext;
 
 namespace Ui::Menu {
 
-class MultilineAction final : public ItemBase {
+class PLE_UI_EXPORT MultilineAction final : public ItemBase {
 public:
 	MultilineAction(
 		not_null<Menu*> parent,

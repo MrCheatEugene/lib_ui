@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/unique_qptr.h"
 #include "ui/rp_widget.h"
 #include "ui/widgets/menu/menu_common.h"
@@ -29,7 +31,7 @@ class Action;
 class ItemBase;
 class RippleAnimation;
 
-class Menu : public RpWidget {
+class PLE_UI_EXPORT Menu : public RpWidget {
 public:
 	Menu(QWidget *parent, const style::Menu &st = st::defaultMenu);
 	~Menu();

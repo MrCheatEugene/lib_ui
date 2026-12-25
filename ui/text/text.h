@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/ui_fixed.h"
 
 #include "ui/text/text_entity.h"
@@ -153,9 +155,10 @@ struct CustomEmojiLinkTexts {
 	QString copyContextItemText;
 };
 
-class SpoilerMessCache {
+class PLE_UI_EXPORT SpoilerMessCache {
 public:
 	explicit SpoilerMessCache(int capacity);
+	SpoilerMessCache(const SpoilerMessCache &other);
 	~SpoilerMessCache();
 
 	[[nodiscard]] not_null<SpoilerMessCached*> lookup(QColor color);
@@ -300,7 +303,7 @@ struct PaintContext {
 	const LinePostprocess *linePostprocess = nullptr;
 };
 
-class String {
+class PLE_UI_EXPORT String {
 public:
 	String(int minResizeWidth = kQFixedMax);
 	String(
@@ -470,7 +473,7 @@ public:
 	void clear();
 
 private:
-	class ExtendedWrap : public std::unique_ptr<ExtendedData> {
+	class PLE_UI_EXPORT ExtendedWrap : public std::unique_ptr<ExtendedData> {
 	public:
 		ExtendedWrap() noexcept;
 		ExtendedWrap(ExtendedWrap &&other) noexcept;
@@ -645,3 +648,8 @@ inline TextSelection shiftSelection(TextSelection selection, const Ui::Text::Str
 inline TextSelection unshiftSelection(TextSelection selection, const Ui::Text::String &byText) {
 	return unshiftSelection(selection, byText.length());
 }
+
+#if defined(_WIN32) && defined(PLE_BUILD_UI)
+// Exporting ExtendedWrap instantiates its unique_ptr base in every UI unit.
+#include "ui/text/text_extended_data.h"
+#endif

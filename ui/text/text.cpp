@@ -151,6 +151,8 @@ SpoilerMessCache::SpoilerMessCache(int capacity) : _capacity(capacity) {
 	_cache.reserve(capacity);
 }
 
+SpoilerMessCache::SpoilerMessCache(const SpoilerMessCache &other) = default;
+
 SpoilerMessCache::~SpoilerMessCache() = default;
 
 not_null<SpoilerMessCached*> SpoilerMessCache::lookup(QColor color) {

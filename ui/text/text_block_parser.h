@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/text/text.h"
 #include "ui/text/text_block.h"
 
@@ -13,7 +15,7 @@ namespace Ui::Text {
 
 struct QuoteDetails;
 
-class BlockParser {
+class PLE_UI_EXPORT BlockParser {
 public:
 	BlockParser(
 		not_null<String*> string,
@@ -25,7 +27,7 @@ private:
 	struct ReadyToken {
 	};
 
-	class StartedEntity {
+	class PLE_UI_EXPORT StartedEntity {
 	public:
 		struct ColorIndices {
 			uint16 colorIndex = 0;

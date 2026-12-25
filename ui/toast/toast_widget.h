@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/toast/toast.h"
 #include "ui/text/text.h"
 #include "ui/rp_widget.h"
@@ -13,7 +15,7 @@
 
 namespace Ui::Toast::internal {
 
-class Widget final : public RpWidget {
+class PLE_UI_EXPORT Widget final : public RpWidget {
 public:
 	Widget(QWidget *parent, Config &&config);
 

@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/widgets/scroll_area.h" // For helpers, like ScrollToRequest.
 #include "ui/effects/animations.h"
 #include "ui/rp_widget.h"
@@ -35,7 +37,7 @@ struct ScrollState {
 		const ScrollState &) = default;
 };
 
-class ElasticScrollBar final : public RpWidget {
+class PLE_UI_EXPORT ElasticScrollBar final : public RpWidget {
 public:
 	ElasticScrollBar(
 		QWidget *parent,
@@ -105,7 +107,7 @@ enum class ElasticScrollMovement {
 	Returning,
 };
 
-class ElasticScroll : public RpWidget {
+class PLE_UI_EXPORT ElasticScroll : public RpWidget {
 public:
 	ElasticScroll(
 		QWidget *parent,

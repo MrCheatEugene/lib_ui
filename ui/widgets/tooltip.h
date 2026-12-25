@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/timer.h"
 #include "base/object_ptr.h"
 #include "ui/effects/animations.h"
@@ -30,7 +32,7 @@ namespace Ui {
 
 class FlatLabel;
 
-class AbstractTooltipShower {
+class PLE_UI_EXPORT AbstractTooltipShower {
 public:
 	virtual QString tooltipText() const = 0;
 	virtual QPoint tooltipPos() const = 0;
@@ -40,7 +42,7 @@ public:
 
 };
 
-class Tooltip : public RpWidget {
+class PLE_UI_EXPORT Tooltip : public RpWidget {
 public:
 	QAccessible::Role accessibilityRole() override {
 		return QAccessible::ToolTip;
@@ -81,7 +83,7 @@ private:
 
 };
 
-class ImportantTooltip : public RpWidget {
+class PLE_UI_EXPORT ImportantTooltip : public RpWidget {
 public:
 	ImportantTooltip(
 		QWidget *parent,

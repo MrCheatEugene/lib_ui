@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/flat_set.h"
 #include "base/timer.h"
 #include "ui/emoji_config.h"
@@ -128,7 +130,7 @@ struct InputFieldSpoilerRect {
 	bool blockquote = false;
 };
 
-class InputField : public RpWidget {
+class PLE_UI_EXPORT InputField : public RpWidget {
 public:
 	enum class Mode {
 		SingleLine,

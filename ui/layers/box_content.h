@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "base/unique_qptr.h"
 #include "base/flags.h"
 #include "ui/dragging_scroll_manager.h"
@@ -113,7 +115,7 @@ public:
 
 };
 
-class BoxContent : public RpWidget {
+class PLE_UI_EXPORT BoxContent : public RpWidget {
 public:
 	BoxContent() {
 		setAttribute(Qt::WA_OpaquePaintEvent);

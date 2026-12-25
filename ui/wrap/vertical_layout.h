@@ -6,12 +6,14 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "base/object_ptr.h"
 
 namespace Ui {
 
-class VerticalLayout : public RpWidget {
+class PLE_UI_EXPORT VerticalLayout : public RpWidget {
 public:
 	using RpWidget::RpWidget;
 

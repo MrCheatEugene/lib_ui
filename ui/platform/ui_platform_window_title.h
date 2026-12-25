@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "base/object_ptr.h"
 
@@ -206,7 +208,7 @@ private:
 
 };
 
-class DefaultTitleWidget : public RpWidget {
+class PLE_UI_EXPORT DefaultTitleWidget : public RpWidget {
 public:
 	explicit DefaultTitleWidget(not_null<RpWidget*> parent);
 

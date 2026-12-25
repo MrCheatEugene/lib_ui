@@ -6,6 +6,8 @@
 //
 #pragma once
 
+#include "ui/ple_export.h"
+
 #include "ui/rp_widget.h"
 #include "base/flags.h"
 
@@ -36,7 +38,7 @@ inline constexpr bool is_flag_type(WindowTitleHitTestFlag) {
 }
 using WindowTitleHitTestFlags = base::flags<WindowTitleHitTestFlag>;
 
-class RpWindow : public RpWidget {
+class PLE_UI_EXPORT RpWindow : public RpWidget {
 public:
 	explicit RpWindow(QWidget *parent = nullptr);
 	explicit RpWindow(bool translucent, QWidget *parent = nullptr);
